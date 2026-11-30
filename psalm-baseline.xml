@@ -1,24 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <files psalm-version="7.24.1@a269933bc8bcd14d304a23c7ecb4a32efe8989c5">
-  <file src="src/Job/Property/Identifier.php">
-    <ImmutableDependency>
-      <code><![CDATA[Identifier]]></code>
-    </ImmutableDependency>
-  </file>
-  <file src="src/Job/Property/Name.php">
-    <ImmutableDependency>
-      <code><![CDATA[Name]]></code>
-    </ImmutableDependency>
-  </file>
-  <file src="src/Parameter/Priority.php">
-    <ImmutableDependency>
-      <code><![CDATA[Priority]]></code>
-      <code><![CDATA[Priority]]></code>
-      <code><![CDATA[Priority]]></code>
-      <code><![CDATA[Priority]]></code>
-      <code><![CDATA[Priority]]></code>
-    </ImmutableDependency>
-  </file>
   <file src="src/PgsqlQueue.php">
     <MixedAssignment>
       <code><![CDATA[$result]]></code>
