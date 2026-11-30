@@ -11,12 +11,14 @@
     "php-amqplib/php-amqplib": "^3.2.0",
 
     "ext-pdo": "*",
+    "ext-pdo_pgsql": "*",
+
     "lesname/database": "^0.5.0",
 
     "squizlabs/php_codesniffer": "^4.0.0",
     "phpunit/phpunit": "^13.0.0",
 
-    "vimeo/psalm": "^7.0.0-beta19",
+    "vimeo/psalm": "^7.0.0",
 
     "phpstan/phpstan": "^2.0.0",
     "phpstan/extension-installer": "^1.4.0",
