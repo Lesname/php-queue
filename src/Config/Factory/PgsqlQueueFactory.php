@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace LesQueue\Config\Factory;
 
 use Pdo\Pgsql;
+use NoDiscard;
 use SensitiveParameter;
 use LesQueue\PgsqlQueue;
 use Psr\Container\ContainerInterface;
 
 final class PgsqlQueueFactory
 {
+    #[NoDiscard]
     public function __invoke(ContainerInterface $container): PgsqlQueue
     {
         $config = $container->get('config');
@@ -24,6 +26,7 @@ final class PgsqlQueueFactory
     /**
      * @param array<mixed> $config
      */
+    #[NoDiscard]
     private function createDB(#[SensitiveParameter] array $config): Pgsql
     {
         assert(is_string($config['dsn']));
