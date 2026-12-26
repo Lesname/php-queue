@@ -7,6 +7,7 @@ namespace LesQueue;
 use PDO;
 use Override;
 use Pdo\Pgsql;
+use NoDiscard;
 use LesQueue\Job\Job;
 use RuntimeException;
 use LesQueue\Response\Jobs;
@@ -203,6 +204,7 @@ SQL;
         }
     }
 
+    #[NoDiscard]
     private function findProcessableJob(): ?Job
     {
         $query = sprintf(
@@ -220,6 +222,7 @@ SQL;
             : null;
     }
 
+    #[NoDiscard]
     private function markJobReserved(Job $job): bool
     {
         $query = sprintf(
@@ -241,6 +244,7 @@ SQL;
     }
 
     #[Override]
+    #[NoDiscard]
     public function isProcessing(): bool
     {
         return $this->processing;
@@ -261,12 +265,14 @@ SQL;
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function countProcessing(): int
     {
         return $this->isProcessing() ? 1 : 0;
     }
 
     #[Override]
+    #[NoDiscard]
     public function countProcessable(): int
     {
         $statement = $this->db->prepare(
@@ -321,6 +327,7 @@ SQL,
     }
 
     #[Override]
+    #[NoDiscard]
     public function getBuried(Paginate $paginate): Jobs
     {
         $statement = $this->db->prepare(self::GET_BURIED_QUERY);
@@ -348,6 +355,7 @@ SQL,
     /**
      * @return int<0, max>
      */
+    #[NoDiscard]
     private function countBuried(): int
     {
         $statement = $this->db->prepare(self::COUNT_BURIED_QUERY);
@@ -368,6 +376,7 @@ SQL,
     /**
      * @return callable(array<mixed>): Job
      */
+    #[NoDiscard]
     private function getHydrator(): callable
     {
         return function (array $result): Job {

@@ -6,6 +6,7 @@ namespace LesQueue\Response;
 
 use Override;
 use Countable;
+use NoDiscard;
 use Traversable;
 use ArrayIterator;
 use JsonSerializable;
@@ -32,18 +33,21 @@ final class Jobs implements IteratorAggregate, Countable, JsonSerializable
      * @return Traversable<Job>
      */
     #[Override]
+    #[NoDiscard]
     public function getIterator(): Traversable
     {
         return new ArrayIterator($this->jobs);
     }
 
     #[Override]
+    #[NoDiscard]
     public function jsonSerialize(): mixed
     {
         return $this->jobs;
     }
 
     #[Override]
+    #[NoDiscard]
     public function count(): int
     {
         return $this->count;

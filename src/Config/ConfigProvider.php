@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesQueue\Config;
 
+use NoDiscard;
 use LesQueue\Queue;
 use LesQueue\DbalQueue;
 use LesQueue\PgsqlQueue;
@@ -28,6 +29,7 @@ final class ConfigProvider
      *
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     public function __invoke(): array
     {
         return [

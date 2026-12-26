@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesQueue;
 
 use Override;
+use NoDiscard;
 use LesQueue\Response\Jobs;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception;
@@ -105,6 +106,7 @@ final class DbalQueue extends AbstractQueue
     }
 
     #[Override]
+    #[NoDiscard]
     public function isProcessing(): bool
     {
         return $this->processing;
@@ -127,6 +129,7 @@ final class DbalQueue extends AbstractQueue
      * @throws Exception
      */
     #[Override]
+    #[NoDiscard]
     public function countProcessing(): int
     {
         $result = $this
@@ -150,6 +153,7 @@ final class DbalQueue extends AbstractQueue
      * @throws Exception
      */
     #[Override]
+    #[NoDiscard]
     public function countProcessable(): int
     {
         $builder = $this
@@ -231,6 +235,7 @@ final class DbalQueue extends AbstractQueue
      *
      * @throws Exception
      */
+    #[NoDiscard]
     private function countBuried(): int
     {
         $result = $this
@@ -270,6 +275,7 @@ final class DbalQueue extends AbstractQueue
      * @throws TooShort
      */
     #[Override]
+    #[NoDiscard]
     public function getBuried(Paginate $paginate): Jobs
     {
         $builder = $this->connection->createQueryBuilder();
@@ -320,6 +326,7 @@ final class DbalQueue extends AbstractQueue
      * @throws TooShort
      * @throws NotMultipleOf
      */
+    #[NoDiscard]
     private function findProcessableJob(): ?Job
     {
         $builder = $this->connection->createQueryBuilder();
@@ -362,6 +369,7 @@ final class DbalQueue extends AbstractQueue
     /**
      * @throws Exception
      */
+    #[NoDiscard]
     private function markJobReserved(Identifier $id): bool
     {
         $builder = $this->connection->createQueryBuilder();

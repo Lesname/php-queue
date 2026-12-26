@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesQueue;
 
+use NoDiscard;
 use LesQueue\Job\Job;
 use LesQueue\Response\Jobs;
 use LesQueue\Job\Property\Identifier;
@@ -38,6 +39,7 @@ interface Queue
     /**
      * @psalm-impure
      */
+    #[NoDiscard]
     public function isProcessing(): bool;
 
     /**
@@ -50,6 +52,7 @@ interface Queue
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     public function countProcessing(): int;
 
     /**
@@ -57,6 +60,7 @@ interface Queue
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     public function countProcessable(): int;
 
     /**
@@ -77,5 +81,6 @@ interface Queue
     /**
      * @psalm-impure
      */
+    #[NoDiscard]
     public function getBuried(Paginate $paginate): Jobs;
 }
